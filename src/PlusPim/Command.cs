@@ -168,7 +168,7 @@ internal static class PlusPimCommand {
     /// <summary>
     /// 引数を解析してアクションを呼ぶ
     /// </summary>
-    /// <remarks>パースエラーのときはエラーと <c>--help</c> すると良い旨をを出力する</remarks>
+    /// <remarks>パースエラーのときはエラーと <c>--help</c> すると良い旨を出力する</remarks>
     /// <param name="root"><see cref="Create"/> で作ったコマンド</param>
     /// <param name="args">コマンドライン引数</param>
     /// <param name="configuration">出力先</param>
@@ -181,7 +181,8 @@ internal static class PlusPimCommand {
         foreach(ParseError error in parseResult.Errors) {
             configuration.Error.WriteLine(error.Message);
         }
-        configuration.Error.WriteLine("Run 'pluspim --help' for usage.");
+        // ヘルプのUsage行と同じ名前を出す
+        configuration.Error.WriteLine($"Run '{root.HelpName ?? root.Name} --help' for usage.");
         return Task.FromResult(1);
     }
 
