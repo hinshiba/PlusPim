@@ -124,6 +124,8 @@ class PlusPimDescriptorFactory
 			// establish の解決からここまではマイクロタスクだけなので，その間に endSession は割り込まない
 			this.sessions.set(session.id, socket);
 			return new vscode.DebugAdapterInlineImplementation(
+				// vscode.d.tsはDebugAdapterをクラスDisposableの派生として宣言するが，APIが使うのはdisposeだけ
+				// oxlint-disable-next-line typescript/no-unsafe-class-instance-assignment
 				new SocketDebugAdapter(socket, () => this.endSession(session.id)),
 			);
 		} catch (e) {
