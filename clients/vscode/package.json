@@ -143,7 +143,7 @@
 		"@types/node": "^22",
 		"@types/vscode": "^1.108.0",
 		"@vscode/vsce": "^4.1.1",
-		"oxfmt": "^0.81.0",
+		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
 		"typescript": "^7.0.2"
