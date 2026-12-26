@@ -7,8 +7,6 @@
 [![GitHub Release](https://img.shields.io/github/v/release/hinshiba/PlusPim)](https://github.com/hinshiba/PlusPim/releases/latest)
 [![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/github/license/hinshiba/PlusPim)](LICENSE)
-[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/hinshiba.pluspim?label=VS%20Marketplace&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=hinshiba.pluspim)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/hinshiba/PlusPim)
 
 日本語 | [English](README.en.md)
 
