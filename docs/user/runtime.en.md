@@ -6,6 +6,21 @@
 
 This document describes behavior that is specific to the PlusPim implementation and that the MIPS specification does not define.
 
+## Initial register values
+
+Right after a program is loaded, the registers have the following values.
+
+| Register   | Initial value     |
+| ---------- | ----------------- |
+| `$sp`      | `0x7FFFEFFC`      |
+| `$gp`      | `0x10008000`      |
+| `$ra`      | `0xFFFFFFFC`      |
+| PC         | Address of `main` |
+| All others | `0`               |
+
+Returning from `main` with `jr $ra` jumps to the initial value of `$ra`, so the program ends.
+For other ways to end a program, see [End the program](syscall.en.md#end-the-program).
+
 ## Runtime calls
 
 In place of an OS or real hardware, `runtime_call!` finally handles system calls such as input and output.

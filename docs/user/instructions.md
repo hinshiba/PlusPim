@@ -204,3 +204,16 @@
 
 - [x] `clear`: Clear (rt = 0) → `addu rt, $zero, $zero`
 - [x] `nop`: No Operation → `sll $zero, $zero, 0`
+
+---
+
+## 浮動小数点 (CP1)
+
+CP1の命令とアセンブラ指令`.float`, `.double`には対応していません．
+現在対応する予定はありません．
+
+- [-] `lwc1`, `swc1`, `mfc1`, `mtc1`など: メモリや汎用レジスタとの転送
+- [-] `add.s`, `add.d`など: 演算，比較，変換
+- [-] `bc1t`, `bc1f`: 比較の結果による分岐
+- [-] `li.s`, `l.s`など: 疑似命令
+- [-] `.float`, `.double`: 浮動小数点数の配置

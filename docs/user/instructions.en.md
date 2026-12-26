@@ -206,3 +206,16 @@ For `ulh`, `ulhu`, `ulw`, `ush`, and `usw`, the offset, including the values the
 
 - [x] `clear`: Clear (rt = 0) → `addu rt, $zero, $zero`
 - [x] `nop`: No Operation → `sll $zero, $zero, 0`
+
+---
+
+## Floating point (CP1)
+
+CP1 instructions and the assembler directives `.float` and `.double` are not supported.
+There is currently no plan to support them.
+
+- [-] `lwc1`, `swc1`, `mfc1`, `mtc1`, and others: transfers to and from memory and general-purpose registers
+- [-] `add.s`, `add.d`, and others: arithmetic, comparison, and conversion
+- [-] `bc1t`, `bc1f`: branches on the result of a comparison
+- [-] `li.s`, `l.s`, and others: pseudo-instructions
+- [-] `.float`, `.double`: placement of floating-point numbers

@@ -27,6 +27,8 @@ PlusPim is an emulator and time-travel debugger for MIPS assembly.
 It has no window of its own. You use it through the UI of a DAP client such as VS Code.  
 It starts instantly and supports features such as a simulated call stack, so you can use it like the debuggers of many high-level languages. It also supports rewinding.
 
+PlusPim is an independent implementation that is not related to SPIM. The only thing it uses from SPIM is its [tests](third_party/spim/README.md) (Japanese).
+
 ## Features
 
 **Use the editor you like**
@@ -57,6 +59,20 @@ It starts instantly and supports features such as a simulated call stack, so you
 - Linking of multiple files regardless of the order you load them in
 - Numbered warnings and errors
 
+## Comparison with other emulators
+
+PlusPim suits you if you want to debug in the editor you are used to, moving execution both forward and backward.
+
+|                      | PlusPim                                     | MARS                                                         | SPIM, QtSpim              |
+| -------------------- | ------------------------------------------- | ------------------------------------------------------------ | ------------------------- |
+| Where you operate it | Any editor that has a DAP client            | Its own GUI, command line                                    | Its own GUI, command line |
+| Step over            | Supported                                   | Not supported                                                | Not supported             |
+| Simulated call stack | Supported, with register snapshots          | Not supported                                                | Not supported             |
+| Rewinding            | As far as memory allows. Also rewinds input | Up to 2000 steps by default. Does not rewind input or output | Not supported             |
+| Reverse continue     | Supported                                   | Not supported                                                | Not supported             |
+| Load delay slots     | Supported                                   | Not supported                                                | Supported                 |
+| Floating point       | Not supported                               | Supported                                                    | Supported                 |
+
 ## Reliability and known differences
 
 PlusPim is thoroughly tested with test cases from [SPIM](https://sourceforge.net/projects/spimsimulator/) and [SingleStepTests/r3000](https://github.com/SingleStepTests/r3000).
@@ -66,6 +82,10 @@ Differences by design
 - PlusPim reports an error and stops when undefined behavior occurs
   - Division by zero
   - A jump in a branch delay slot
+
+Features with no plan for support
+
+- [Floating point](docs/user/instructions.en.md#floating-point-cp1) (CP1 instructions and the assembler directives `.float` and `.double`)
 
 Known differences (to be fixed)
 
@@ -148,21 +168,21 @@ To choose the version or the install directory, or to install without the script
 
 ## Documentation
 
-| Document                                                     | Contents                                                                               |
-| ------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| [Using syscall](docs/user/syscall.en.md)                     | Loading the exception handler, calling `syscall`, and ending a program                 |
-| [Installing only PlusPim itself](docs/user/install.en.md)    | Installing the executable, and choosing the version or the install directory           |
-| [Instruction support](docs/user/instructions.en.md)          | Support status of instructions, pseudo-instructions included                           |
-| [Assembler directives](docs/user/assembler_directives.en.md) | Support status and specification of assembler directives such as `.data` and `.utf-8z` |
-| [Assembler](docs/user/assembler.en.md)                       | Segments, labels, multiple files, and the list of diagnostics                          |
-| [Runtime](docs/user/runtime.en.md)                           | Runtime calls, delay slots, runtime errors, and known differences                      |
-| [Command line](docs/user/commandline.en.md)                  | Subcommands and options                                                                |
-| [Connecting to a DAP client](docs/user/connection.en.md)     | `debug connect` and `debug listen`, the `launch` request, and terminal encoding        |
-| [Using PlusPim in VS Code](docs/user/vscode.en.md)           | Installation, controls, launch configurations, and switching delay slots on and off    |
-| [VS Code extension](clients/vscode/README.md)                | Description of the extension published on the Marketplace (in English)                 |
-| [Changelog](CHANGELOG.en.md)                                 | Changelog of PlusPim itself                                                            |
+| Document                                                     | Contents                                                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| [Using syscall](docs/user/syscall.en.md)                     | Loading the exception handler, calling `syscall`, and ending a program                     |
+| [Installing only PlusPim itself](docs/user/install.en.md)    | Installing the executable, and choosing the version or the install directory               |
+| [Instruction support](docs/user/instructions.en.md)          | Support status of instructions, pseudo-instructions included                               |
+| [Assembler directives](docs/user/assembler_directives.en.md) | Support status and specification of assembler directives such as `.data` and `.utf-8z`     |
+| [Assembler](docs/user/assembler.en.md)                       | Segments, labels, multiple files, and the list of diagnostics                              |
+| [Runtime](docs/user/runtime.en.md)                           | Initial register values, runtime calls, delay slots, runtime errors, and known differences |
+| [Command line](docs/user/commandline.en.md)                  | Subcommands and options                                                                    |
+| [Connecting to a DAP client](docs/user/connection.en.md)     | `debug connect` and `debug listen`, the `launch` request, and terminal encoding            |
+| [Using PlusPim in VS Code](docs/user/vscode.en.md)           | Installation, controls, launch configurations, and switching delay slots on and off        |
+| [VS Code extension](clients/vscode/README.md)                | Description of the extension published on the Marketplace (in English)                     |
+| [Changelog](CHANGELOG.en.md)                                 | Changelog of PlusPim itself                                                                |
 
-To take part in development, see the [developer documentation](docs/developer/development.md) (Japanese).
+To take part in development, see [CONTRIBUTING.en.md](CONTRIBUTING.en.md).
 
 ## License
 

@@ -25,6 +25,8 @@ PlusPimはMIPSアセンブリのエミュレータ兼タイムトラベルデバ
 専用のウィンドウを持たず，VS CodeなどのDAPクライアントのUIで使えます．  
 即座に起動し，疑似的なコールスタックなどをサポートし，多くの高級言語のデバッガと同様に使えるだけでなく，巻き戻しをサポートします．
 
+PlusPimはSPIMとは無関係の独立した実装で，SPIMから利用しているのは[テスト](third_party/spim/README.md)だけです．
+
 ## 特徴
 
 **好きなエディタを利用可能**
@@ -55,6 +57,20 @@ PlusPimはMIPSアセンブリのエミュレータ兼タイムトラベルデバ
 - 読み込み順に依存しない複数のファイルのリンク
 - 警告とエラーの番号付き表示
 
+## 他のエミュレータとの比較
+
+PlusPimは使い慣れたエディタの中で，実行を進めたり戻したりしながらデバッグしたい場合に向いています．
+
+|                    | PlusPim                             | MARS                                     | SPIM, QtSpim              |
+| ------------------ | ----------------------------------- | ---------------------------------------- | ------------------------- |
+| 操作する場所       | DAPクライアントを持つ任意のエディタ | 専用のGUI，コマンドライン                | 専用のGUI，コマンドライン |
+| ステップオーバー   | 対応                                | 非対応                                   | 非対応                    |
+| 疑似コールスタック | 対応．+レジスタスナップショット     | 非対応                                   | 非対応                    |
+| 巻き戻し           | メモリの限界まで．入力の巻き戻し    | 既定で2000ステップまで．入出力は戻らない | 非対応                    |
+| 逆続行             | 対応                                | 非対応                                   | 非対応                    |
+| ロード遅延スロット | 対応                                | 非対応                                   | 対応                      |
+| 浮動小数点         | 非対応                              | 対応                                     | 対応                      |
+
 ## 信頼性と既知の差異
 
 PlusPimは[SPIM](https://sourceforge.net/projects/spimsimulator/)や[SingleStepTests/r3000](https://github.com/SingleStepTests/r3000)のテストケースを用いて十分にテストされています．
@@ -64,6 +80,10 @@ PlusPimは[SPIM](https://sourceforge.net/projects/spimsimulator/)や[SingleStepT
 - 未定義動作が発生する場合はエラーを通知して停止する
   - 0除算
   - 分岐遅延スロット上でのジャンプ
+
+対応予定のない機能
+
+- [浮動小数点](docs/user/instructions.md#浮動小数点-cp1) (CP1の命令とアセンブラ指令`.float`, `.double`)
 
 既知の差異 (修正予定)
 
@@ -146,21 +166,21 @@ irm https://github.com/hinshiba/PlusPim/releases/latest/download/install.ps1 | i
 
 ## ドキュメント
 
-| ドキュメント                                              | 内容                                                              |
-| --------------------------------------------------------- | ----------------------------------------------------------------- |
-| [syscallの使い方](docs/user/syscall.md)                   | 例外ハンドラの読み込み，`syscall`の呼び方，プログラムの終え方     |
-| [PlusPim本体のみをインストールする](docs/user/install.md) | 実行ファイルのインストールと，バージョンやインストール先の指定    |
-| [命令の対応状況](docs/user/instructions.md)               | 疑似命令を含む命令の対応状況                                      |
-| [アセンブラ指令](docs/user/assembler_directives.md)       | `.data`や`.utf-8z`などのアセンブラ指令の対応状況と仕様            |
-| [アセンブラ](docs/user/assembler.md)                      | セグメント，ラベル，複数ファイル，診断の一覧                      |
-| [ランタイム](docs/user/runtime.md)                        | ランタイムコール，遅延スロット，ランタイムエラー，既知の差異      |
-| [コマンドライン](docs/user/commandline.md)                | サブコマンドとオプション                                          |
-| [DAPクライアントとの接続](docs/user/connection.md)        | `debug connect`と`debug listen`, `launch`要求，ターミナルの符号化 |
-| [VS Codeで使う](docs/user/vscode.md)                      | インストール，操作，起動構成，遅延スロットの切り替え              |
-| [VS Code拡張機能](clients/vscode/README.md)               | Marketplaceに載せている拡張機能の説明 (英語)                      |
-| [変更履歴](CHANGELOG.md)                                  | PlusPim本体の変更履歴                                             |
+| ドキュメント                                              | 内容                                                                           |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| [syscallの使い方](docs/user/syscall.md)                   | 例外ハンドラの読み込み，`syscall`の呼び方，プログラムの終え方                  |
+| [PlusPim本体のみをインストールする](docs/user/install.md) | 実行ファイルのインストールと，バージョンやインストール先の指定                 |
+| [命令の対応状況](docs/user/instructions.md)               | 疑似命令を含む命令の対応状況                                                   |
+| [アセンブラ指令](docs/user/assembler_directives.md)       | `.data`や`.utf-8z`などのアセンブラ指令の対応状況と仕様                         |
+| [アセンブラ](docs/user/assembler.md)                      | セグメント，ラベル，複数ファイル，診断の一覧                                   |
+| [ランタイム](docs/user/runtime.md)                        | レジスタの初期値，ランタイムコール，遅延スロット，ランタイムエラー，既知の差異 |
+| [コマンドライン](docs/user/commandline.md)                | サブコマンドとオプション                                                       |
+| [DAPクライアントとの接続](docs/user/connection.md)        | `debug connect`と`debug listen`, `launch`要求，ターミナルの符号化              |
+| [VS Codeで使う](docs/user/vscode.md)                      | インストール，操作，起動構成，遅延スロットの切り替え                           |
+| [VS Code拡張機能](clients/vscode/README.md)               | Marketplaceに載せている拡張機能の説明 (英語)                                   |
+| [変更履歴](CHANGELOG.md)                                  | PlusPim本体の変更履歴                                                          |
 
-開発に参加する場合は[開発者向けドキュメント](docs/developer/development.md)を参照してください．
+開発に参加する場合は[CONTRIBUTING.md](CONTRIBUTING.md)を参照してください．
 
 ## ライセンス
 

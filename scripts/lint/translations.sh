@@ -6,7 +6,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 status=0
 docs=$(git -c core.quotePath=false ls-files --cached --others --exclude-standard -- \
-  README.md CHANGELOG.md samples/README.md 'docs/user/*.md')
+  README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md samples/README.md 'docs/user/*.md')
 
 for doc in $docs; do
   case "$doc" in
