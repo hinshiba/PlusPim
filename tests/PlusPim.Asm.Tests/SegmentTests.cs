@@ -5,7 +5,7 @@ using static PlusPim.Asm.Tests.Harness;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// セグメント指令とセクションの配置 (docs/tests/assembler/values.md)
+/// セグメント指令とセクションの配置 (docs/developer/tests/assembler/values.md)
 /// </summary>
 public class SegmentTests {
     private static object[] Errors(AssemblyResult r) {

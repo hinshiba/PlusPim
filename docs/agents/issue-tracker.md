@@ -14,7 +14,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit -R hinshiba/PlusPim-experimental <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: post the explanation with `gh issue comment -R hinshiba/PlusPim-experimental <number> --body "..."`, then `gh issue close -R hinshiba/PlusPim-experimental <number>`. On an already-closed issue, `gh issue close -R hinshiba/PlusPim-experimental --comment` drops the comment and still exits 0.
 
-Issues live in `hinshiba/PlusPim-experimental` (the `exp` remote), not in `origin` (`hinshiba/PlusPim`). `gh` defaults to `origin` inside this clone, so always pass `-R hinshiba/PlusPim-experimental` to `gh issue` / `gh pr` and use `repos/hinshiba/PlusPim-experimental` with `gh api`.
+Issues live in `hinshiba/PlusPim-experimental` (private; the `exp` remote), not in `origin` (`hinshiba/PlusPim`). `gh` defaults to `origin` inside this clone, so always pass `-R hinshiba/PlusPim-experimental` to `gh issue` / `gh pr` and use `repos/hinshiba/PlusPim-experimental` with `gh api`.
 
 File issues only into `hinshiba/PlusPim-experimental`. Never file into `mattpocock/skills` (the repo these skills come from) or into `origin`.
 

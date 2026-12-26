@@ -3,7 +3,7 @@ using System.Collections.Frozen;
 namespace PlusPim.TestValues;
 
 /// <summary>
-/// ビットパターン (docs/tests/instructions/values.md)
+/// ビットパターン (docs/developer/tests/instructions/values.md)
 /// </summary>
 public static class BitPatterns {
     /// <summary>全0, 全1, 交互, バイト単位</summary>

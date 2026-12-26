@@ -64,7 +64,7 @@ export class DapExpansionSource implements ExpansionSource {
 		}
 		try {
 			const args: PseudoExpansionsArguments = { source: { path: fsPath } };
-			// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- PlusPim の応答を信頼する．解析への置き換えは hinshiba/PlusPim-experimental#22
+			// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- PlusPim の応答を信頼する
 			const body = (await session.customRequest(EXPANSIONS_REQUEST, args)) as
 				| PseudoExpansionsResponseBody
 				| undefined;

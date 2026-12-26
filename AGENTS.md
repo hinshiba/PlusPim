@@ -1,10 +1,10 @@
 # PlusPim
 
-MIPSのエミュレータ兼デバッガ
+MIPSのエミュレータ兼デバッガ．
 
 ## git操作
 
-一切コミットしない
+一切コミットしない．
 
 ## 規約の検査
 
@@ -14,7 +14,7 @@ MIPSのエミュレータ兼デバッガ
 
 ### Issue tracker
 
-GitHub Issues of `hinshiba/PlusPim-experimental` (the `exp` remote, not `origin`). See `docs/agents/issue-tracker.md`.
+GitHub Issues of `hinshiba/PlusPim-experimental` (private; the `exp` remote, not `origin`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
@@ -22,4 +22,4 @@ Default five labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+Single-context: `GLOSSARY.md` at the repo root. See `docs/agents/domain.md`.

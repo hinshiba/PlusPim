@@ -9,7 +9,7 @@ namespace PlusPim.Dbg.Tests;
 /// <summary>
 /// 分岐とロードの遅延スロットを, 1ステップごとの状態で観測する
 /// </summary>
-/// <remarks>docs/tests/debugger/delay_slot_model.md</remarks>
+/// <remarks>docs/developer/tests/debugger/delay_slot_model.md</remarks>
 public class DelaySlotTests {
     /// <summary><c>main</c> のアドレス. テキストの先頭</summary>
     private static readonly Address Main = MemoryMap.Text.Base;

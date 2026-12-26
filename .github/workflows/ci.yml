@@ -20,6 +20,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # scripts/lint/md-format.shが使う．整形の結果が変わらないようにバージョンを固定する
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: "1.5.0"
+
       # scripts/lint/ の規約は scripts/lint/README.md を参照
       - name: Run scripts/lint
         run: |

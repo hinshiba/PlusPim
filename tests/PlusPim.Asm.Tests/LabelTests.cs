@@ -4,7 +4,7 @@ using static PlusPim.Instructions.GprId;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// ラベル定義 (docs/tests/assembler/values.md)
+/// ラベル定義 (docs/developer/tests/assembler/values.md)
 /// </summary>
 public class LabelTests {
     [Theory]

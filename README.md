@@ -1,237 +1,172 @@
+<div align="center">
+
+<img src="clients/vscode/images/icon.png" width="96" alt="PlusPimのアイコン">
+
 # PlusPim
 
-DAPに対応したMIPSアセンブリ言語デバッガ
-
+[![GitHub Release](https://img.shields.io/github/v/release/hinshiba/PlusPim)](https://github.com/hinshiba/PlusPim/releases/latest)
+[![.NET 11](https://img.shields.io/badge/.NET-11-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
+[![License: MIT](https://img.shields.io/github/license/hinshiba/PlusPim)](LICENSE)
+[![Visual Studio Marketplace](https://img.shields.io/visual-studio-marketplace/v/hinshiba.pluspim?label=VS%20Marketplace&logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=hinshiba.pluspim)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/hinshiba/PlusPim)
 
-## 概要
+日本語 | [English](README.en.md)
 
-PlusPimは，Debug Adapter Protocolに対応したMIPSアセンブリコード用のデバッグツールです．`.NET`で書かれたバックエンドと，フロントエンドのVS Code拡張機能を組み合わせることで，便利なデバッグ体験を提供します．
+新しい操作なしで豊富な機能を．
 
-このプロジェクトは，主に2つの部分から構成されています:
-1. **PlusPim**: [デバッグアダプタプロトコル (DAP) ](https://microsoft.github.io/debug-adapter-protocol/)を実装し，かつMIPSのエミュレーションそしてデバッグのロジックを処理する`.NET 11`アプリケーションです．
-2. **VS Code拡張機能**: デバッガをVS Codeに統合し，デバッグコマンドのユーザーインターフェースを提供する拡張機能です．
+エディタのUIで使えるMIPSエミュレータ兼タイムトラベルデバッガ．
 
-いわゆるタイムトラベルデバッガであり，バックステップ実行をサポートします．
+</div>
 
-## 機能
+![VS CodeでMIPSのプログラムをステップ実行し，巻き戻すデモ](docs/images/demo.gif)
 
-- **ステップ実行**: MIPSコードを1行(または1命令)ずつ実行します．
-- **バックステップ実行**: MIPSコードを1行前の状態に戻します．
-- **一時停止**: 実行中のプログラムを一時停止できます．
-- **レジスタ表示**: 実行中に32本すべてのMIPSレジスタの状態を表示します．
-- **ブレークポイント**: ブレークポイントを設定可能にします．
-- **ラベル解決**: ジャンプや分岐のためのラベルを解析し，解決します．
-- **例外のエミュレーション**: カーネルテキストセグメントにジャンプし，ハンドラを実行します．
-- **複数ファイルの対応**: 順番に依存しないリンクをサポートします．
-- **メモリビュー**: データ領域を見ることができます．
-- **疑似命令の展開表示**: 疑似命令が展開された機械語命令を確認できます (VS Code ではインレイヒントとして表示)．
+PlusPimはMIPSアセンブリのエミュレータ兼タイムトラベルデバッガです．
 
-## ドキュメント
+専用のウィンドウを持たず，VS CodeなどのDAPクライアントのUIで使えます．  
+即座に起動し，疑似的なコールスタックなどをサポートし，多くの高級言語のデバッガと同様に使えるだけでなく，巻き戻しをサポートします．
 
-| ドキュメント                                                   | 内容                                                                 |
-| -------------------------------------------------------------- | -------------------------------------------------------------------- |
-| [命令の対応状況](docs/instructions.md)                         | 疑似命令を含む命令の対応状況                                         |
-| [アセンブラ指令の対応状況と仕様](docs/assembler_directives.md) | `.data` や `.utf-8z` などのアセンブラ指令の対応状況と仕様            |
-| [DAP クライアントとの接続](docs/connection.md)                 | `debug connect` と `debug listen` による接続方式，ターミナルの符号化 |
-| [アセンブラ](docs/assembler.md)                                | セグメント，ラベル，解析失敗時の挙動などアセンブラの仕様             |
-| [ランタイム](docs/runtime.md)                                  | レジスタの初期値，ランタイムコール (syscall) など PlusPim 固有の仕様 |
-| [VS Code 拡張機能](clients/vscode/README.md)                   | 拡張機能の機能，起動構成，既知の制限                                 |
-| [変更履歴](CHANGELOG.md)                                       | PlusPim 本体の変更履歴                                               |
-| [VS Code 拡張機能の変更履歴](clients/vscode/CHANGELOG.md)      | 拡張機能の変更履歴                                                   |
+## 特徴
 
-## 使い方
+**好きなエディタを利用可能**
 
-### VS Code の場合
+- DAPクライアントを持つ任意のエディタから利用可能
+- VS Codeには単一で実行可能な拡張機能を提供
+- マルチプラットフォーム
 
-VS Code 拡張機能 **PlusPim for VS Code** を使うのが最も簡単です．PlusPim の実行ファイルは拡張機能に同梱されているため，.NET を別途インストールする必要はありません．
-対応しているのは Windows (x64)，Linux (x64)，macOS (x64，Apple Silicon) (実機未確認)です．
+**エミュレーション**
 
-1. **拡張機能をインストールする**:
-    [Releases](https://github.com/hinshiba/PlusPim/releases) から使っている環境に合った `pluspim-<platform>-<version>.vsix` をダウンロードし，VS Code のコマンドパレットで `Extensions: Install from VSIX...` を実行してインストールします．
+- 選択可能な分岐遅延スロットとロード遅延スロットのエミュレーション
 
-2. **起動構成を作成する**:
-    MIPS アセンブリファイル (`.asm`) を開き，**Run and Debug** ビュー (`Ctrl+Shift+D`) を開きます．`launch.json` がない場合は作成を促されるので，**PlusPim Debugger**を選択します．
+**デバッガとしての機能**
 
-3. **デバッグセッションを開始する**:
-    **F5**キーを押して，現在開いている`.asm`ファイルのデバッグを開始します．その後，デバッグコントロールを使用してコードを実行できます．
-    プログラムの標準入出力は VS Code のターミナルにつながります．
+- 擬似的なコールスタック
+- 呼び出し (`jal`等) 時のレジスタスナップショット
+- ステップオーバー，ステップアウトに対応
 
-起動構成のプロパティ (`program`，`stopOnEntry`，`forceTerminalUtf8` など) は[拡張機能の README](clients/vscode/README.md#launch-configuration) を参照してください．
+**タイムトラベルデバッグ**
 
-#### `syscall`を使う場合
+- ステップバックと逆続行
+- 入力内容の自動での巻き戻し
 
-PlusPim は`syscall`を直接処理しません．`syscall`は例外としてカーネルテキスト (`.ktext`) の例外ハンドラへ飛び，ハンドラの中の`runtime_call!`が入出力などを処理します．
-ハンドラがないと，飛び先に命令がないためランタイムエラー`NonInstructionExecution`で止まります．
+**アセンブラとリンカ**
 
-[`samples/delay-slots/kseg.asm`](samples/delay-slots/kseg.asm) は，`syscall`なら`runtime_call!`を呼び，例外を起こした命令を飛ばして復帰する最小のハンドラです．
-遅延スロットを無効にする場合は[`samples/no-delay-slots/kseg.asm`](samples/no-delay-slots/kseg.asm)を使います．
-これをワークスペースへコピーし，`program`に自分のファイルと並べて指定します．
+- 疑似命令の展開
+- 展開先のインレイヒント表示
+- 読み込み順に依存しない複数のファイルのリンク
+- 警告とエラーの番号付き表示
 
-```json
-{
-	"version": "0.2.0",
-	"configurations": [
-		{
-			"type": "pluspim",
-			"request": "launch",
-			"name": "Launch with kernel handler",
-			"program": ["${file}", "${workspaceFolder}/kseg.asm"]
-		}
-	]
-}
-```
+## 信頼性と既知の差異
 
-コマンドラインから起動する場合も同様に，`pluspim debug listen 127.0.0.1:0 main.asm kseg.asm`のようにハンドラのファイルを加えます．
-`runtime_call!`が処理する機能の一覧は[ランタイム](docs/runtime.md#ランタイムコール)を参照してください．
+PlusPimは[SPIM](https://sourceforge.net/projects/spimsimulator/)や[SingleStepTests/r3000](https://github.com/SingleStepTests/r3000)のテストケースを用いて十分にテストされています．
 
-### それ以外のエディタの場合
+仕様による差異
 
-PlusPim は DAP を実装しているため，DAP に対応した任意のエディタやクライアント (Neovim の nvim-dap，Emacs の dap-mode など) から利用できます．
-DAP の通信には標準入出力ではなく TCP を使います．プログラムの標準入出力は PlusPim を起動したターミナルにそのままつながります．
+- 未定義動作が発生する場合はエラーを通知して停止する
+  - 0除算
+  - 分岐遅延スロット上でのジャンプ
 
-1. **PlusPim の実行ファイルを用意する**:
-    [インストールスクリプト](#インストールスクリプト)で最新のリリースを導入するか，[開発環境のセットアップ](#開発環境のセットアップ)に従ってビルドします．
+既知の差異 (修正予定)
 
-2. **PlusPim をデバッグモードで起動する**:
-    クライアントが接続しに来る場合は `debug listen` を使います．ポートに 0 を指定すると空きポートが割り当てられ，実際のアドレスが標準エラー出力に通知されます．
+- 自己書き換えコード
+  - データセグメントの実行
+  - テキストセグメントへのロード/ストア
+- 分岐とジャンプの範囲の制限
 
-    ```sh
-    pluspim debug listen 127.0.0.1:0
-    # 標準エラー出力: DAP server listening at: 127.0.0.1:<実ポート>
-    ```
+詳しくは，[既知の差異](docs/user/runtime.md#既知の差異)を参照してください．
 
-    クライアントが先に待ち受ける場合は `debug connect 127.0.0.1:<ポート>` を使います．
+## パフォーマンス
 
-3. **クライアントから接続する**:
-    通知されたアドレスへ接続し，`launch` 要求を送ります．`launch` の引数には次を指定できます．
+| 計測項目                                                 | 結果 (Core i7-13700K, Windows 11) |
+| -------------------------------------------------------- | --------------------------------- |
+| 起動して操作可能になるまで                               | 11.6ms                            |
+| サンプルの`fact.asm`を最後まで実行したときのピークメモリ | 4.9MB                             |
+| 10万命令を実行したときの履歴の大きさ                     | 178KB                             |
+| 10万命令の続行 / 逆続行                                  | 6.4ms / 6.8ms                     |
 
-    - `program` (必須): アセンブリファイルのパスの文字列，またはその配列．
-    - `cwd`: `program` の相対パスの基準にする絶対パスのディレクトリ．省略したときは `program` に絶対パスだけを指定できます．
-    - `stopOnEntry` (既定値 `true`): 読み込み直後に最初の命令で止まるか．
-    - `noDebug` (既定値 `false`): ブレークポイントと例外フィルタを使わずに実行するか．
+計測の方法は[ベンチマーク](docs/developer/development.md#ベンチマーク)を参照してください．
 
-    ```json
-    { "program": ["main.asm", "kseg.asm"], "cwd": "/path/to/project", "stopOnEntry": true }
-    ```
+## はじめる
 
-接続方式の詳細と検証規則は [DAP クライアントとの接続](docs/connection.md) を参照してください．
+> [!IMPORTANT]
+> 遅延スロットは既定で有効です．  
+> 遅延スロットのエミュレーションを無効にするには，`"--no-delayed-branches", "--no-delayed-loads"`を用いてください．
 
-#### インストールスクリプト
+> [!IMPORTANT]
+> `syscall`命令を含むプログラムを実行するには例外ハンドラが必要です．  
+> サンプルの例外ハンドラ`kseg.asm`を遅延スロットの設定に応じて用いることができます．
+>
+> - [遅延スロットあり](samples/delay-slots/kseg.asm)
+> - [遅延スロットなし](samples/no-delay-slots/kseg.asm)
 
-[`scripts/install/`](scripts/install) のスクリプトは，Releases から使っている環境に合った実行ファイルをダウンロードし，`SHA256SUMS` で検証してからユーザー単位でインストールします．
+| 対象                                | 対応状況                     |
+| ----------------------------------- | ---------------------------- |
+| [PlusPim本体のみ](#PlusPim本体のみ) | ワンラインインストールの提供 |
+| [VS Code](#vs-code)                 | 拡張機能を提供               |
+| [den-editor](#den-editor)           | den-editor側が公式に対応     |
+| Zed                                 | 開発中                       |
+| Emacs                               | 開発中                       |
+| Neovim                              | 開発中                       |
+| Vim                                 | 開発中                       |
 
-Linux と macOS (`~/.local/bin` に導入):
+### PlusPim本体のみ
+
+PlusPimの実行ファイル`pluspim`だけをインストールします．
+
+LinuxとmacOS
 
 ```sh
 curl -fsSL https://github.com/hinshiba/PlusPim/releases/latest/download/install.sh | sh
 ```
 
-Windows (PowerShell．`%LOCALAPPDATA%\Programs\PlusPim` に導入し，ユーザーの `PATH` に追加):
+Windows (PowerShell)
 
 ```powershell
 irm https://github.com/hinshiba/PlusPim/releases/latest/download/install.ps1 | iex
 ```
 
-次の環境変数で挙動を変えられます．
+バージョンやインストール先の指定と，スクリプトを使わない方法は[PlusPim本体のみをインストールする](docs/user/install.md)を参照してください．
 
-| 環境変数              | 内容                                                                   |
-| --------------------- | ---------------------------------------------------------------------- |
-| `PLUSPIM_VERSION`     | インストールするバージョン (既定値は最新のリリース．プレリリースは明示が必要) |
-| `PLUSPIM_TARGET`      | `linux-glibc-x64`，`osx-arm64`，`win-x64` などのターゲット (既定値は自動検出) |
-| `PLUSPIM_INSTALL_DIR` | インストール先のディレクトリ                                           |
+### VS Code
 
-#### コマンドライン
+1. VS Codeの拡張機能ビューで`hinshiba.pluspim`を検索し，**PlusPim for VS Code**をインストールする
+2. MIPSアセンブリのファイル (`.asm`か`.s`) を開き，`F5`を押す．`launch.json`がなければ，作成を求められるので**PlusPim Debugger**を選ぶ
+3. `syscall`を使うプログラムでは，例外ハンドラ`kseg.asm`を`launch.json`の`program`に加える．手順は[syscallの使い方](docs/user/syscall.md)にある
 
-サブコマンドとオプションの一覧は [コマンドライン](docs/commandline.md) を参照してください．
+### den-editor
 
-## アーキテクチャ
+> [!NOTE]
+> den-editor v1.2.0に組み込まれた設定は，現在のPlusPimの起動方法に対応していません．
+> 修正を含むバージョンがリリースされるまでは，[`mips.toml`](https://github.com/K16858/den-editor/blob/main/docs/examples/default/debuggers/mips.toml)を`~/.config/den/debuggers/` (Windowsでは`%APPDATA%\den\debuggers\`) に置いてください．
 
-このプロジェクトは，関心の分離を明確にした設計になっており，コンポーネントを疎結合にするために依存性逆転の原則を使用しています．主要なアーキテクチャの流れは以下の通りです:
+[den-editor](https://github.com/K16858/den-editor)は，標準のMIPSデバッガとしてPlusPimを起動します．
 
-`エディタUI (VS Code) -> Adapter/EditorController/DAP -> Usecase -> Asm / Dbg -> Image -> Instruction`
+1. [PlusPimの実行ファイルをインストール](#PlusPim本体のみ)する
+2. 例外ハンドラ[`kseg.asm`](samples/delay-slots/kseg.asm)をワークスペースの直下に置く．ワークスペースは`den`に渡したディレクトリか，渡したファイルのあるディレクトリである．サンプル設定のden-editorは`kseg.asm`を常に読み込むので，`syscall`を使わないプログラムでも必要である
+3. MIPSアセンブリのファイル (`.asm`) を開き，`F5`を押す
 
-- **EditorController**: 各種エディタとの通信を行います．現在はDAPのみ実装されています．
-- **Usecase**: 確立したセッションの間でアセンブラやデバッガを呼び出し制御します．
-- **Asm**: アセンブリを実行できる内部の形式に変換します．
-- **Dbg**: デバッグ対象の実行と履歴を管理します．
-- **Instruction**: 命令の定義を配置しています．
+## ドキュメント
 
-## 開発環境のセットアップ
+| ドキュメント                                              | 内容                                                              |
+| --------------------------------------------------------- | ----------------------------------------------------------------- |
+| [syscallの使い方](docs/user/syscall.md)                   | 例外ハンドラの読み込み，`syscall`の呼び方，プログラムの終え方     |
+| [PlusPim本体のみをインストールする](docs/user/install.md) | 実行ファイルのインストールと，バージョンやインストール先の指定    |
+| [命令の対応状況](docs/user/instructions.md)               | 疑似命令を含む命令の対応状況                                      |
+| [アセンブラ指令](docs/user/assembler_directives.md)       | `.data`や`.utf-8z`などのアセンブラ指令の対応状況と仕様            |
+| [アセンブラ](docs/user/assembler.md)                      | セグメント，ラベル，複数ファイル，診断の一覧                      |
+| [ランタイム](docs/user/runtime.md)                        | ランタイムコール，遅延スロット，ランタイムエラー，既知の差異      |
+| [コマンドライン](docs/user/commandline.md)                | サブコマンドとオプション                                          |
+| [DAPクライアントとの接続](docs/user/connection.md)        | `debug connect`と`debug listen`, `launch`要求，ターミナルの符号化 |
+| [VS Codeで使う](docs/user/vscode.md)                      | インストール，操作，起動構成，遅延スロットの切り替え              |
+| [VS Code拡張機能](clients/vscode/README.md)               | Marketplaceに載せている拡張機能の説明 (英語)                      |
+| [変更履歴](CHANGELOG.md)                                  | PlusPim本体の変更履歴                                             |
 
-### 前提条件
+開発に参加する場合は[開発者向けドキュメント](docs/developer/development.md)を参照してください．
 
-- [.NET 11 SDK](https://dotnet.microsoft.com/download)
-  - `global.json` で指定した `11.0.100-rc.3` 以降のパッチ
-- [Bun](https://bun.sh/) 1.3 以降 (VS Code 拡張機能を開発する場合)
-- VS Code 1.108 以降 (VS Code 拡張機能を開発する場合)
+## ライセンス
 
-### リポジトリの構成
+[MIT](LICENSE)
 
-| パス              | 内容                                                        |
-| ----------------- | ----------------------------------------------------------- |
-| `src/`            | PlusPim 本体 (.NET)         |
-| `tests/`          | PlusPim のテスト |
-| `clients/vscode/` | VS Code 拡張機能 (TypeScript)                               |
-| `samples/`        | 動作確認用の MIPS アセンブリのサンプル                      |
-| `docs/`           | ドキュメント                                                |
-| `scripts/`        | ビルド，検査，インストールのスクリプト                      |
+`third_party/spim/`のテストは[BSD-3-Clause](third_party/spim/LICENSE)です．
 
-### PlusPim のビルドとテスト
-
-リポジトリのルートディレクトリで実行します:
-
-```sh
-git clone https://github.com/hinshiba/PlusPim.git
-cd PlusPim
-dotnet build PlusPim.slnx
-dotnet test --solution PlusPim.slnx
-```
-
-テストは xUnit v3 で書かれ，`global.json` の指定により Microsoft.Testing.Platform で実行します．
-そのためソリューションは `--solution` で，1つのテストプロジェクトは `--project` で指定します:
-
-```sh
-dotnet test --project tests/PlusPim.Instructions.Tests
-```
-
-テストの仕様は [docs/tests](docs/tests) にあります．
-
-ミューテーションテストは [Stryker.NET](https://github.com/stryker-mutator/stryker-net) で行います．
-設定は各テストプロジェクトの `stryker-config.json` にあり，そのディレクトリで実行します:
-
-```sh
-cd tests/PlusPim.Asm.Tests
-dotnet run --file ../stryker.cs
-```
-
-Stryker.NET 5.1.0 の Roslyn は `union` を解釈できないため，[tests/stryker.cs](tests/stryker.cs) が Roslyn を SDK のものに差し替えたコピーを `artifacts/stryker/` に作って実行します．
-`--` の後の引数は Stryker に渡され，レポートは `StrykerOutput/` に出力されます．
-
-単体の実行ファイルを作る場合は `dotnet publish` を使います (`<rid>` は `win-x64`，`linux-x64`，`osx-x64`，`osx-arm64` など):
-
-```sh
-dotnet publish src/PlusPim/PlusPim.csproj -c Release -r <rid> -o ./out
-```
-
-### VS Code 拡張機能の開発
-
-`clients/vscode` で実行します:
-
-```sh
-bun install
-bun run compile
-bun run dotnet:debug:win
-```
-
-`dotnet:debug:win` は PlusPim の Debug ビルドを `clients/vscode/bin/debug` に出力します．拡張機能を開発モードで起動したときは，このバイナリが使われます．
-Linux では `dotnet publish ../../src/PlusPim/PlusPim.csproj -c Debug -r linux-x64 -o ./bin/debug` を実行してください．
-
-その後，`clients/vscode` を VS Code で開き，**Run and Debug** ビューから **"Run Extension"** の起動構成を選んで**F5**キーを押すと，拡張機能が読み込まれた拡張機能開発ホストが起動します．動作確認には `samples/` のファイルが使えます．
-
-リントと整形は `bun run check`，VSIX の作成は `bun run package:win32-x64` などで行います．コマンドの一覧は[拡張機能の README](clients/vscode/README.md#development) を参照してください．
-
-## プロジェクトについて
-
-このプロジェクトの初版は講義: `オブジェクト指向言語`の課題として作成されました．
+このプロジェクトの初版は講義「オブジェクト指向言語」の課題として作成されました．
 現在は独立して開発されています．

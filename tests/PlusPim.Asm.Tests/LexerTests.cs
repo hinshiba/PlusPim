@@ -1,7 +1,7 @@
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// 1行の字句解析 (docs/tests/assembler/values.md)
+/// 1行の字句解析 (docs/developer/tests/assembler/values.md)
 /// </summary>
 /// <remarks>改行コードは行の分割で除かれるので <see cref="SourceTests"/> で扱う</remarks>
 public class LexerTests {

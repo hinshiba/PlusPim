@@ -1,0 +1,70 @@
+@startuml forward_execution
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans JP"
+skinparam participant {
+  BackgroundColor white
+  BorderColor #555555
+}
+skinparam sequence {
+  ArrowColor #555555
+  LifeLineBorderColor #555555
+  BoxBorderColor #555555
+  GroupBorderColor #555555
+}
+skinparam note {
+  BackgroundColor white
+  BorderColor #555555
+}
+
+title 順方向実行
+
+box "PlusPim.Adapter\n<size:11>DAPサーバ</size>" #FEF9E7
+  participant DapConnection
+end box
+box "PlusPim.Usecase\n<size:11>デバッグセッション</size>" #EAF7EA
+  participant Judge
+  participant Session
+end box
+box "PlusPim.Dbg\n<size:11>実行と履歴</size>" #F1ECF8
+  participant Timeline
+  participant Debuggee
+  participant Executor
+end box
+box "PlusPim.Image\n<size:11>プログラムイメージ</size>" #FBEFF4
+  participant ProgramImage
+end box
+box "PlusPim.Instructions\n<size:11>命令セット</size>" #F2F2F2
+  participant IExecute
+end box
+
+DapConnection -> Session ++ : RunAsync(操作)
+Session -> Session : 操作を停止条件に変換
+note right
+  ステップイン: 深さを問わない
+  ステップオーバー: 実行前の深さ以下
+  ステップアウト: 実行前の深さ未満
+  続行: 条件なし
+end note
+Session -> Timeline ++ : Forward(判定)
+loop 判定が停止を返すまで
+  Timeline -> Debuggee ++ : Step
+  Debuggee -> Executor ++ : Step
+  Executor -> ProgramImage ++ : Fetch(PC)
+  return 命令インスタンス
+  Executor -> IExecute ++ : Src, Dest
+  return レジスタ番号
+  Executor -> Executor : レジスタの値をsrcに詰め，destを確保
+  Executor -> IExecute ++ : Eval(src, dest)
+  return Effect
+  Executor -> Executor : Effectを適用し，destをレジスタに書き戻す
+  return
+  return
+  Timeline -> Session ++ : 判定(実行後の状態)
+  Session -> Judge ++ : Forward(停止条件, 状態)
+  return 停止理由またはnull
+  return 停止理由またはnull
+end
+return 停止理由
+return 停止理由
+@enduml

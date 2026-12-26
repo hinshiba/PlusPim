@@ -1,7 +1,7 @@
 # scripts/lint
 
 リポジトリの規約の機械的な検査．
-PRのCI(`.github/workflows/ci.yml` の Lint)が`scripts/lint/*.sh`をすべて実行します．
+PRのCI (`.github/workflows/ci.yml`のLint) が`scripts/lint/*.sh`をすべて実行する．
 
 ## 規約
 

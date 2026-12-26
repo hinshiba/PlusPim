@@ -11,7 +11,7 @@ A VS Code extension that integrates the PlusPim time-travel debugger for MIPS as
 - **Variables view** — Inspect the general-purpose registers (_General_), `pc`, `hi` and `lo` (_Special_), and `BadVAddr`, `Status`, `Cause` and `EPC` (_CP0_).
 - **Memory view** — Open the memory at a register value, or at `.data`, `$sp` and `$gp` from the _Memory_ scope.
 - **Call stack** — Calls push a frame, and the exception handler is shown as a frame until `eret`.
-- **Delay slots** — Branch, jump and load delay slots are emulated. Pass `--no-delayed-branches` or `--no-delayed-loads` in `args` to disable them.
+- **Delay slots** — Branch, jump and load delay slots are emulated by default, as in MIPS I. Pass `--no-delayed-branches` or `--no-delayed-loads` in `args` to disable them.
 - **Run Without Debugging** — `Ctrl+F5` runs the program ignoring breakpoints and exception filters.
 - **Pseudo-instruction hints** — During a debug session, lines with a pseudo-instruction (`la`, `li`, `move`, ...) show the machine instructions they expand to as inlay hints, e.g. `=> lui $a0, 0x1000; ori $a0, $a0, 0x0000`. A step runs the whole line, including all of its expanded instructions. The hints are hidden while the file has unsaved or post-launch edits, and can be turned off with `pluspim.inlayHints.pseudoInstructions` (VS Code's `editor.inlayHints.enabled` also applies).
 - **DAP trace** — Optional DAP communication logging to the _PlusPim DAP Trace_ output channel.
@@ -63,7 +63,7 @@ Install **PlusPim for VS Code** from the Visual Studio Marketplace. The Marketpl
 
 PlusPim does not handle `syscall` by itself. A `syscall` raises an exception that jumps to the exception handler in the kernel text (`.ktext`), and `runtime_call!` in the handler performs the I/O. Without a handler, the program stops with the runtime error `NonInstructionExecution`.
 
-Copy [`samples/delay-slots/kseg.asm`](https://github.com/hinshiba/PlusPim/blob/main/samples/delay-slots/kseg.asm), a minimal handler (or [`samples/no-delay-slots/kseg.asm`](https://github.com/hinshiba/PlusPim/blob/main/samples/no-delay-slots/kseg.asm) when delay slots are disabled), into your workspace and add it to `program`:
+Copy [`samples/delay-slots/kseg.asm`](https://github.com/hinshiba/PlusPim/blob/main/samples/delay-slots/kseg.asm), a minimal handler (or [`samples/no-delay-slots/kseg.asm`](https://github.com/hinshiba/PlusPim/blob/main/samples/no-delay-slots/kseg.asm) when you pass `--no-delayed-branches`), into your workspace and add it to `program`. The two handlers differ only in where the `mfc0` that reads `EPC` sits, so use the one that matches your branch delay slot setting:
 
 ```json
 {
@@ -73,6 +73,8 @@ Copy [`samples/delay-slots/kseg.asm`](https://github.com/hinshiba/PlusPim/blob/m
 	"program": ["${file}", "${workspaceFolder}/kseg.asm"]
 }
 ```
+
+See [Using syscall](https://github.com/hinshiba/PlusPim/blob/main/docs/user/syscall.en.md) for the system call numbers and how to end a program.
 
 ## Launch Configuration
 
@@ -101,39 +103,10 @@ The program's standard input and output are the terminal itself, so you type inp
 - On Windows, UTF-8 output is garbled when `forceTerminalUtf8` is `false` and the console code page is not UTF-8 (for example Shift_JIS). The code page is restored when PlusPim exits, but not if PlusPim is killed forcibly.
 - Pseudo-instruction hints are only shown during a debug session, because the expansion needs the assembled program.
 
-## Development
+## Documentation
 
-Prerequisites:
-
-- [Bun](https://bun.sh/) 1.3 or later
-- [.NET 10 SDK](https://dotnet.microsoft.com/download)
-
-Run the following in `clients/vscode`:
-
-```sh
-bun install
-bun run compile
-```
-
-`bun run test` runs the unit tests, `bun run typecheck` type-checks the sources, tests and scripts, and `bun run ci` runs the lint and format checks that CI runs.
-
-| Command                            | Description                                                                  |
-| ---------------------------------- | ---------------------------------------------------------------------------- |
-| `bun run package:win32-x64`        | Publish the PlusPim binary for `win-x64` and build a platform-specific VSIX. |
-| `bun run package:linux-x64`        | Same for `linux-x64`.                                                        |
-| `bun run package:darwin-x64`       | Same for `osx-x64` (Intel Mac).                                              |
-| `bun run package:darwin-arm64`     | Same for `osx-arm64` (Apple Silicon).                                        |
-| `bun run dotnet:publish:win`       | Publish the `win-x64` binary to `bin/release` only (no VSIX).                |
-| `bun run dotnet:publish:linux`     | Publish the `linux-x64` binary to `bin/release` only (no VSIX).              |
-| `bun run dotnet:publish:mac-x64`   | Publish the `osx-x64` binary to `bin/release` only (no VSIX).                |
-| `bun run dotnet:publish:mac-arm64` | Publish the `osx-arm64` binary to `bin/release` only (no VSIX).              |
-| `bun run dotnet:debug:win`         | Build a Debug binary to `bin/debug` (never included in a VSIX).              |
-
-The other targets (`win32-arm64`, `linux-arm64`, `alpine-x64`, `alpine-arm64`) have no script; run `bun scripts/vsix.ts <target>` directly. `bun scripts/vsix.ts --publish-only <target>` only publishes the binary, and `bun scripts/vsix.ts --package-only <target>` only builds the VSIX from the binary already in `bin/release`.
-
-A VSIX bundles a single binary in `bin/release`, whatever the target. When `bin/debug` holds a binary, the extension launches it instead while being debugged in an Extension Development Host.
-
-The publish settings live in `src/PlusPim/PlusPim.csproj`. `win32-x64` and `linux-x64` are compiled with Native AOT, which can only be published on the same OS, so publish them on Windows and Linux respectively. `linux-x64` is published in an AlmaLinux 8 container by `scripts/build/publish.sh` to keep the glibc 2.28 requirement, so it needs Docker. The other targets are single-file, trimmed and ReadyToRun, and can be cross-published from another OS. The binaries are unsigned, so macOS may require `xattr -d com.apple.quarantine` on first run.
+- [User documentation](https://github.com/hinshiba/PlusPim/blob/main/README.en.md): instructions, assembler directives, runtime calls, and delay slots
+- [Developer documentation](https://github.com/hinshiba/PlusPim/blob/main/docs/developer/development.md) (Japanese): building the extension and packaging a VSIX
 
 ## License
 
