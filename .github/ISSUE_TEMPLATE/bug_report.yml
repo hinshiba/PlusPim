@@ -1,0 +1,50 @@
+name: Bug report / バグ報告
+description: Report something that does not work as expected / 期待どおりに動かないことを報告する
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Japanese.
+        日本語でも英語でも書けます．
+  - type: textarea
+    attributes:
+      label: Summary / 概要
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce / 再現手順
+      description: Include a short MIPS program and your `launch.json` or command line if you can. / できれば短いMIPSのプログラムと，`launch.json`またはコマンドラインを含めてください．
+      placeholder: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Expected behavior / 期待される動作
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Actual behavior / 実際の動作
+      description: Include error messages and screenshots if any. / エラーメッセージやスクリーンショットがあれば含めてください．
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version / バージョン
+      description: Output of `pluspim --version`, or the version of the VS Code extension / `pluspim --version`の出力，またはVS Code拡張機能のバージョン
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Environment / 環境
+      description: OS, CPU architecture and editor / OS，CPUのアーキテクチャ，エディタ
+      placeholder: Windows 11 x64, VS Code 1.108
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Additional context / 備考

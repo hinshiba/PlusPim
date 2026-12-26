@@ -8,7 +8,7 @@ using static PlusPim.Instructions.GprId;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// 疑似命令 (docs/tests/assembler/values.md, docs/tests/assembler/pseudo_model.md)
+/// 疑似命令 (docs/developer/tests/assembler/values.md, docs/developer/tests/assembler/pseudo_model.md)
 /// </summary>
 public class PseudoTests {
     /// <summary>先頭のファイルの唯一の疑似命令の行</summary>

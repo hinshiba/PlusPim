@@ -5,7 +5,7 @@ using static PlusPim.Instructions.GprId;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// 命令のオペランドと整数リテラル (docs/tests/assembler/values.md)
+/// 命令のオペランドと整数リテラル (docs/developer/tests/assembler/values.md)
 /// </summary>
 public class OperandTests {
     private static void AssertDropped(string line, WarningCode code) {

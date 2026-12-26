@@ -3,7 +3,7 @@ using System.Collections.Frozen;
 namespace PlusPim.TestValues;
 
 /// <summary>
-/// シフト量 (docs/tests/instructions/values.md)
+/// シフト量 (docs/developer/tests/instructions/values.md)
 /// </summary>
 public static class ShiftAmounts {
     /// <summary>即値のシフト量</summary>

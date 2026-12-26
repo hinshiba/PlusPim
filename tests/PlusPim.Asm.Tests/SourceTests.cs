@@ -6,7 +6,7 @@ using static PlusPim.Instructions.GprId;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// ソースファイル, 行, オペランドの区切り, 指令名, <c>.globl</c>, エントリ (docs/tests/assembler/values.md)
+/// ソースファイル, 行, オペランドの区切り, 指令名, <c>.globl</c>, エントリ (docs/developer/tests/assembler/values.md)
 /// </summary>
 public class SourceTests {
     private static SourceLocation? LocationOf(AssemblyResult r, Address addr) {

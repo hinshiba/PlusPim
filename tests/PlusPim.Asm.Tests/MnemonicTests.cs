@@ -5,7 +5,7 @@ using static PlusPim.Instructions.GprId;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// ニーモニックの代表値と境界値 (docs/tests/assembler/values.md)
+/// ニーモニックの代表値と境界値 (docs/developer/tests/assembler/values.md)
 /// </summary>
 /// <remarks>行の直前に置くラベル <c>label</c> はテキストの先頭を指す</remarks>
 public class MnemonicTests {

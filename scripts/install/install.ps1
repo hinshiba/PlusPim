@@ -13,7 +13,7 @@ Environment variables:
     PLUSPIM_TARGET       Release target such as win-arm64 (default: detected)
     PLUSPIM_INSTALL_DIR  Install directory (default: %LOCALAPPDATA%\Programs\PlusPim)
 
-See doc/release.md for the release asset contract.
+See docs/developer/release.md for the release asset contract.
 #>
 
 # Everything runs inside functions so that a truncated download does nothing.

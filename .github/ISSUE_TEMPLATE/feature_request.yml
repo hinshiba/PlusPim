@@ -1,0 +1,25 @@
+name: Feature request / 機能追加要求
+description: Suggest a new feature / 新機能を提案する
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English or Japanese.
+        日本語でも英語でも書けます．
+  - type: textarea
+    attributes:
+      label: Problem to solve / 解決したい課題
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed solution / 提案する解決策
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Alternatives / 代替案
+  - type: textarea
+    attributes:
+      label: Additional context / 備考

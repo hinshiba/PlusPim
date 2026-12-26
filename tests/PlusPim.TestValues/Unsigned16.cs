@@ -3,7 +3,7 @@ using System.Collections.Frozen;
 namespace PlusPim.TestValues;
 
 /// <summary>
-/// 符号なし16bit値 (docs/tests/instructions/values.md)
+/// 符号なし16bit値 (docs/developer/tests/instructions/values.md)
 /// </summary>
 /// <remarks>値は即値のビット列そのものである</remarks>
 public static class Unsigned16 {

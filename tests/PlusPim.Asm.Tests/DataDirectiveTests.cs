@@ -4,7 +4,7 @@ using static PlusPim.Asm.Tests.Harness;
 namespace PlusPim.Asm.Tests;
 
 /// <summary>
-/// データ配置指令 (docs/tests/assembler/values.md)
+/// データ配置指令 (docs/developer/tests/assembler/values.md)
 /// </summary>
 public class DataDirectiveTests {
     private static AssemblyResult Data(string body) {

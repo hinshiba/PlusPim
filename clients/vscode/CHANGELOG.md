@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Changed
+
+- The README states that delay slots are enabled by default, and links to the user documentation
+- The development notes moved from the README to `docs/developer/development.md` in the repository
+
 ## [0.4.0] - 2026-11-26
 
 ### Added
@@ -11,7 +16,7 @@
 - VSIX for `win32-arm64`, `linux-arm64`, `alpine-x64` and `alpine-arm64`
 - Publishing to the Visual Studio Marketplace from `vscode-v<version>` tags
 - `--package-only` option of `scripts/vsix.ts`, which builds a VSIX from the binary already in `bin/release`
-- Emulation of branch, jump and load delay slots.
+- Emulation of branch, jump and load delay slots, enabled by default.
   Disable them with `"args": ["--no-delayed-branches"]` or `"args": ["--no-delayed-loads"]`
 - Instructions `jalr`, `bgezal`, `bltzal` and the trap instructions, and many pseudo-instructions
   (`b`, `beqz`, `blt`, `bal`, `mul`, `rem`, `not`, `abs`, `ulw`, `usw`, ...)

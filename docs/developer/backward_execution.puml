@@ -1,0 +1,72 @@
+@startuml backward_execution
+hide footbox
+skinparam shadowing false
+skinparam defaultFontName "Noto Sans JP"
+skinparam participant {
+  BackgroundColor white
+  BorderColor #555555
+}
+skinparam sequence {
+  ArrowColor #555555
+  LifeLineBorderColor #555555
+  BoxBorderColor #555555
+  GroupBorderColor #555555
+}
+skinparam note {
+  BackgroundColor white
+  BorderColor #555555
+}
+
+title 逆方向実行
+
+box "PlusPim.Adapter\n<size:11>DAPサーバ</size>" #FEF9E7
+  participant DapConnection
+end box
+box "PlusPim.Usecase\n<size:11>デバッグセッション</size>" #EAF7EA
+  participant Judge
+  participant Session
+end box
+box "PlusPim.Dbg\n<size:11>実行と履歴</size>" #F1ECF8
+  participant Timeline
+  participant Debuggee
+  participant Executor
+end box
+
+DapConnection -> Session ++ : RunAsync(操作)
+Session -> Session : 操作を停止条件に変換
+note right
+  ステップバック: 深さを問わない
+  逆続行: 条件なし
+end note
+loop 停止するか履歴の先頭に着くまで
+  Session -> Timeline ++ : Backward(判定)
+  opt 近傍の履歴が空
+    note over Timeline, Executor
+      チェックポイントをまたぐ場合に，
+      再実行で1ステップごとの密な履歴を再生成する
+    end note
+    Timeline -> Debuggee : 状態を直前のチェックポイントの複製に置換
+    loop 元の位置に着くまで
+      Timeline -> Timeline : 現在の状態を近傍の履歴に記録
+      Timeline -> Debuggee ++ : Step
+      Debuggee -> Executor ++ : Step
+      return
+      return
+    end
+  end
+  loop 判定が停止を返すか近傍の履歴が尽きるまで
+    Timeline -> Timeline : 近傍の履歴から1ステップ前の状態を参照
+    note right
+      履歴を遡るだけで，
+      Debuggeeの状態は変えない
+    end note
+    Timeline -> Session ++ : 判定(参照した状態)
+    Session -> Judge ++ : Arrived(停止条件, 状態)
+    return 停止理由またはnull
+    return 停止理由またはnull
+  end
+  Timeline -> Debuggee : 確定した停止位置の状態を上書きする
+  return 停止理由，未発見，または履歴の先頭
+end
+return 停止理由
+@enduml

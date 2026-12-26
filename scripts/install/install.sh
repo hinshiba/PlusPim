@@ -6,7 +6,7 @@
 #   PLUSPIM_TARGET       Release target such as linux-musl-x64 (default: detected)
 #   PLUSPIM_INSTALL_DIR  Install directory (default: ~/.local/bin)
 #
-# See doc/release.md for the release asset contract.
+# See docs/developer/release.md for the release asset contract.
 
 # Everything runs inside main so that a truncated download does nothing.
 set -eu

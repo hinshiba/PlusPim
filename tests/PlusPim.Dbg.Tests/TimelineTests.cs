@@ -9,7 +9,7 @@ namespace PlusPim.Dbg.Tests;
 /// <summary>
 /// 履歴のどの位置へどの経路で移っても, 履歴なしで同じステップ数だけ進めた状態と一致することを観測する
 /// </summary>
-/// <remarks>docs/tests/debugger/history_model.md</remarks>
+/// <remarks>docs/developer/tests/debugger/history_model.md</remarks>
 public class TimelineTests {
     /// <summary>syscall を runtime_call! で処理して EPC + 4 へ戻るハンドラ</summary>
     private const string Handler = """

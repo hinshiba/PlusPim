@@ -3,7 +3,7 @@ using System.Collections.Frozen;
 namespace PlusPim.TestValues;
 
 /// <summary>
-/// 符号付き32bit値 (docs/tests/instructions/values.md)
+/// 符号付き32bit値 (docs/developer/tests/instructions/values.md)
 /// </summary>
 public static class Signed32 {
     /// <summary>代表値: 正, 負, ゼロ</summary>
